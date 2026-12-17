@@ -1,0 +1,139 @@
+{
+  "main": "index.html",
+  "preload": "preload.js",
+  "logo": "logo.png",
+  "pluginSetting": {
+    "single": false,
+    "height": 580
+  },
+  "features": [
+    {
+      "code": "ocr",
+      "explain": "提取文字 / 提取表格 / 提取公式（HDR 色彩校正 · 离线无限次）",
+      "cmds": [
+        "明眸 OCR",
+        "HDR OCR",
+        "OCR 文字识别",
+        {
+          "type": "img",
+          "label": "明眸 OCR 文字识别"
+        },
+        {
+          "type": "files",
+          "fileType": "file",
+          "match": "/\\.(png|jpe?g|bmp|webp)$/i",
+          "maxLength": 1,
+          "label": "明眸 OCR 识图"
+        }
+      ]
+    },
+    {
+      "code": "ocr-",
+      "mainHide": true,
+      "icon": "ocr.png",
+      "explain": "HDR 校正截图 OCR 文字识别",
+      "cmds": [
+        "HDR截图文字识别",
+        "截图文字识别",
+        "截图 OCR 识别"
+      ]
+    },
+    {
+      "code": "ocr-copy",
+      "mainHide": true,
+      "icon": "ocr-copy.png",
+      "explain": "OCR 文字识别后自动复制",
+      "cmds": [
+        "HDR截图文字识别+复制",
+        "截图文字识别+复制",
+        {
+          "type": "img",
+          "label": "文字识别+复制"
+        }
+      ]
+    },
+    {
+      "code": "ocr-translate",
+      "mainHide": true,
+      "icon": "ocr-translate.png",
+      "explain": "OCR 文字识别后自动前往翻译",
+      "cmds": [
+        "HDR截图文字识别+翻译",
+        "截图文字识别+翻译",
+        {
+          "type": "img",
+          "label": "文字识别+翻译"
+        }
+      ]
+    },
+    {
+      "code": "ocr-table",
+      "mainHide": true,
+      "icon": "ocr-table.png",
+      "explain": "截图识别：提取表格 (Markdown / Excel)",
+      "cmds": [
+        "HDR截图表格识别",
+        "截图表格识别",
+        {
+          "type": "img",
+          "label": "OCR 表格识别"
+        }
+      ]
+    },
+    {
+      "code": "ocr-formula",
+      "mainHide": true,
+      "icon": "ocr-formula.png",
+      "explain": "截图识别：提取公式 (LaTeX)",
+      "cmds": [
+        "HDR截图公式识别",
+        "截图公式识别",
+        {
+          "type": "img",
+          "label": "OCR 公式识别"
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "ocr_extract_content": {
+      "description": "从图片中识别并提取内容（支持离线 OCR 与自定义视觉 API），支持文字、表格和公式",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "imagePath": {
+            "type": "string",
+            "description": "图片文件路径"
+          },
+          "extractType": {
+            "type": "string",
+            "enum": ["text", "table", "formula"],
+            "description": "提取内容的类型：文字（text）、表格（table）或公式（formula）"
+          }
+        },
+        "required": ["imagePath", "extractType"],
+        "additionalProperties": false
+      },
+      "outputSchema": {
+        "type": "object",
+        "properties": {
+          "type": {
+            "type": "string",
+            "enum": ["text", "table", "formula"]
+          },
+          "content": {
+            "type": "string",
+            "description": "提取的内容：text 为纯文本，table 为 Markdown 表格，formula 为 LaTeX 公式"
+          }
+        },
+        "required": ["type", "content"]
+      }
+    }
+  },
+  "platform": ["win32", "darwin", "linux"],
+  "name": "mingmou-ocr",
+  "pluginName": "明眸 OCR",
+  "description": "修复 Windows HDR 截图过曝的轻量 OCR 工具（默认调用系统原生离线识别；HDR 抓屏由随包明文 C# 源码本地编译；可选按需下载高精度小模型或配置自定义视觉 API）",
+  "author": "solost",
+  "version": "1.0.2"
+}

@@ -1,0 +1,20 @@
+# Dependencies
+node_modules/
+
+# Build output & uTools packages
+dist/
+*.upx
+
+# Compiled binaries & secrets
+*.exe
+*.dll
+*.node
+*.secret
+.env
+.env.*
+
+# OS & editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

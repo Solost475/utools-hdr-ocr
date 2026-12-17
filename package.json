@@ -1,0 +1,22 @@
+{
+  "name": "mingmou-ocr",
+  "version": "1.0.0",
+  "private": true,
+  "description": "明眸 OCR - 修复 Windows HDR 截图过曝的轻量离线 OCR uTools 插件",
+  "scripts": {
+    "dev": "vite",
+    "build:icons": "node scripts/gen-icons.mjs",
+    "build:assets": "node scripts/build-preload.mjs",
+    "build:web": "vite build",
+    "build": "npm run build:icons && npm run build:web && npm run build:assets"
+  },
+  "dependencies": {
+    "katex": "^0.16.21",
+    "onnxruntime-web": "1.21.0"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.0"
+  }
+}
